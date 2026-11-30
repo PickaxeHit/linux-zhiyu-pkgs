@@ -2,7 +2,9 @@
 
 供 Lenovo TB378FC 使用。源码、问题反馈和独立启动镜像见 [linux-zhiyu](https://github.com/PickaxeHit/linux-zhiyu)。软件包和 Nix 缓存见本仓库的 [Releases](https://github.com/PickaxeHit/linux-zhiyu-pkgs/releases)。
 
-Debian、Arch Linux ARM 和 Fedora 的 Zhiyu 软件包及索引目前未发布 GPG 签名。下文允许使用未签名包的设置只放在 Zhiyu 的源配置里，官方源继续使用原有的签名验证规则。Nix 缓存使用单独的签名公钥。
+另有通过 GitLab Package Registry 提供的公开镜像，可在两个下载地址之间切换。 [GitLab 软件源和 Nix 缓存镜像](https://gitlab.com/PickaxeHit/linux-zhiyu-pkgs)
+
+Debian、Arch Linux Port（AArch64） 和 Fedora 的 Zhiyu 软件包及索引目前未发布 GPG 签名。下文允许使用未签名包的设置只放在 Zhiyu 的源配置里，官方源继续使用原有的签名验证规则。Nix 缓存使用单独的签名公钥。
 
 ## Debian ARM64
 
@@ -19,7 +21,7 @@ sudo apt update
 apt-cache policy linux-zhiyu-modules
 ```
 
-## Arch Linux ARM
+## Arch Linux Port（AArch64）
 
 用 `sudoedit /etc/pacman.conf`，在文件末尾加入以下段落。如果已有 `[zhiyu]`，直接更新原段落。
 
@@ -55,6 +57,18 @@ repo_gpgcheck=0
 sudo dnf --repo=zhiyu makecache --refresh
 dnf --repo=zhiyu list --available
 ```
+
+## Void Linux ARM64
+
+在 `/etc/xbps.d/20-zhiyu.conf` 添加这一行。
+
+```ini
+repository=https://github.com/PickaxeHit/linux-zhiyu-pkgs/releases/download/repo-xbps/
+```
+
+运行 `sudo xbps-install -S`。首次同步时核对 RSA 公钥指纹为
+`43:0f:3b:92:d2:b5:31:f8:79:78:56:a7:4d:2e:b4:76`，确认一致后再信任。
+签名公钥可从[软件源下载](https://github.com/PickaxeHit/linux-zhiyu-pkgs/releases/download/repo-xbps/repo-public.pem)。
 
 ## Nix 和 NixOS
 
