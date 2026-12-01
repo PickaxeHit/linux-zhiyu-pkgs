@@ -104,7 +104,7 @@ nix build github:PickaxeHit/linux-zhiyu#kernel
 
 ## GitLab 软件源
 
-GitLab Generic Packages API 使用数字项目 ID `89690577`。也可用 URL 编码后的项目路径 `PickaxeHit%2Flinux-zhiyu-pkgs` 代替项目 ID。
+GitLab Generic Packages API 使用数字项目 ID `89690577`。用浏览器或 curl 直接下载时，可以用 `PickaxeHit%2Flinux-zhiyu-pkgs` 代替项目 ID。APT 会把其中的 `%2F` 解码成斜线，软件源配置请用数字 ID。
 下面的地址可匿名下载，沿用对应发行版上面列出的信任设置。 [GitLab Generic Packages 文档](https://docs.gitlab.com/user/packages/generic_packages/)
 
 Debian 的 `/etc/apt/sources.list.d/zhiyu.list` 使用标准 suite 和组件。GitLab 的旧 `./` 配置请改为 `zhiyu main`。
