@@ -101,3 +101,26 @@ nix build github:PickaxeHit/linux-zhiyu#kernel
 ```
 
 也可以直接从 [Releases](https://github.com/PickaxeHit/linux-zhiyu-pkgs/releases) 浏览软件包和缓存附件。
+
+## GitLab 软件源
+
+GitLab Generic Packages API 使用数字项目 ID `89690577`。API 也接受 URL 编码后的项目路径。
+下面的地址可匿名下载，沿用对应发行版上面列出的信任设置。 [GitLab Generic Packages 文档](https://docs.gitlab.com/user/packages/generic_packages/)
+
+Debian 的 `/etc/apt/sources.list.d/zhiyu.list` 使用标准 suite 和组件。
+
+```text
+deb [arch=arm64 trusted=yes] https://gitlab.com/api/v4/projects/89690577/packages/generic/repo-apt/1/ zhiyu main
+```
+
+其余发行版将上面的仓库地址换成对应地址。
+
+| 发行版 | 配置项 | 地址 |
+| --- | --- | --- |
+| Arch Linux Port | `Server` | `https://gitlab.com/api/v4/projects/89690577/packages/generic/repo-pacman/1/` |
+| Fedora | `baseurl` | `https://gitlab.com/api/v4/projects/89690577/packages/generic/repo-rpm/1/` |
+| Void | `repository` | `https://gitlab.com/api/v4/projects/89690577/packages/generic/repo-xbps/1/` |
+| Nix / NixOS | `extra-substituters` | `https://gitlab.com/api/v4/projects/89690577/packages/generic/nix-cache/1/` |
+
+Fedora 的索引位于 `repodata/`。Arch 和 Void 的客户端从仓库根查找索引，
+Nix 从缓存根查找 `nix-cache-info` 和 `*.narinfo`。
